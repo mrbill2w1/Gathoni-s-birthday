@@ -1,0 +1,349 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Special Gift for Gathoni</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #08090b;
+  color: white;
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+.screen {
+  width: 100%;
+  max-width: 480px;
+  min-height: 100vh;
+  padding: 35px 22px;
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.screen.active { display: flex; }
+
+.gold { color: #d9bd83; }
+
+h1 {
+  font-size: 30px;
+  letter-spacing: 2px;
+}
+
+p {
+  color: #b9b9b9;
+  line-height: 1.7;
+}
+
+button {
+  background: linear-gradient(135deg,#e4cf9d,#a98243);
+  color: #15120c;
+  border: none;
+  border-radius: 30px;
+  padding: 15px 28px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 25px;
+}
+
+button:active { transform: scale(.96); }
+
+/* GIFT BOX */
+
+.gift {
+  width: 155px;
+  height: 125px;
+  position: relative;
+  margin: 55px 0 30px;
+  cursor: pointer;
+}
+
+.gift-body {
+  position: absolute;
+  bottom: 0;
+  width: 155px;
+  height: 100px;
+  background: linear-gradient(120deg,#252525,#080808);
+  border: 2px solid #b89a61;
+  border-radius: 5px;
+}
+
+.gift-lid {
+  position: absolute;
+  top: 8px;
+  left: -9px;
+  width: 173px;
+  height: 32px;
+  background: linear-gradient(120deg,#393026,#17130e);
+  border: 2px solid #d4b675;
+  border-radius: 5px;
+}
+
+.ribbon {
+  position: absolute;
+  left: 67px;
+  top: 8px;
+  height: 120px;
+  width: 22px;
+  background: linear-gradient(90deg,#a47b38,#f0d79e,#a47b38);
+}
+
+.gift-lid:after {
+  content: " ";
+  position: absolute;
+  width: 45px;
+  height: 25px;
+  border: 6px solid #d4b675;
+  border-radius: 50%;
+  top: -25px;
+  left: 48px;
+}
+
+/* KEY */
+
+.key {
+  font-size: 100px;
+  margin: 35px 0;
+  filter: drop-shadow(0 0 20px #c7a66b);
+  animation: float 2s infinite ease-in-out;
+}
+
+@keyframes float {
+  50% { transform: translateY(-12px); }
+}
+
+/* CAR SHOWROOM */
+
+.showroom {
+  width: 100%;
+  background: radial-gradient(ellipse at center,#303033,#111214 65%,#08090b);
+  border: 1px solid #383838;
+  border-radius: 18px;
+  padding: 25px 8px 12px;
+  margin: 25px 0;
+}
+
+.car {
+  width: 100%;
+  filter: drop-shadow(0 12px 15px #000);
+  animation: appear 2.5s ease both;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: scale(.88); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.small {
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: #b99b63;
+}
+
+.signature {
+  color: #d8c08e;
+  font-style: italic;
+  margin-top: 25px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- SCREEN 1 -->
+
+<section class="screen active" id="one">
+
+  <div class="small">A LITTLE SOMETHING FOR YOU</div>
+
+  <h1>Happy Birthday,<br>
+  <span class="gold">Gathoni ✨</span></h1>
+
+  <p>I've got something special for you.<br>
+  Go ahead... unwrap it.</p>
+
+  <div class="gift" onclick="openGift()">
+    <div class="gift-body"></div>
+    <div class="ribbon"></div>
+    <div class="gift-lid"></div>
+  </div>
+
+  <button onclick="openGift()">OPEN YOUR GIFT 🎁</button>
+
+</section>
+
+
+<!-- SCREEN 2 -->
+
+<section class="screen" id="two">
+
+  <div class="small">WELL, WELL, WELL...</div>
+
+  <h1>Look what we have here.</h1>
+
+  <div class="key">🔑</div>
+
+  <p>Every special gift deserves a special key.</p>
+
+  <p class="gold">I wonder what this one unlocks...</p>
+
+  <button onclick="revealCar()">UNLOCK YOUR GIFT</button>
+
+</section>
+
+
+<!-- SCREEN 3 -->
+
+<section class="screen" id="three">
+
+  <div class="small">A SPECIAL DELIVERY</div>
+
+  <h1 class="gold">SURPRISE! 🎉</h1>
+
+  <p>Introducing your new ride...</p>
+
+  <div class="showroom">
+
+    <svg class="car" viewBox="0 0 420 245"
+    xmlns="http://www.w3.org/2000/svg">
+
+      <defs>
+        <linearGradient id="paint" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#454548"/>
+          <stop offset=".35" stop-color="#171719"/>
+          <stop offset=".7" stop-color="#09090b"/>
+          <stop offset="1" stop-color="#38383b"/>
+        </linearGradient>
+        <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#62676d"/>
+          <stop offset="1" stop-color="#111418"/>
+        </linearGradient>
+      </defs>
+
+      <!-- Shadow -->
+      <ellipse cx="210" cy="207" rx="180" ry="15"
+      fill="#000" opacity=".7"/>
+
+      <!-- Body -->
+      <path d="M55 105 L65 64 Q68 49 85 48
+      L294 48 Q311 48 320 68
+      L345 110 L370 125 L375 178
+      L45 178 L45 128 Z"
+      fill="url(#paint)" stroke="#777" stroke-width="2"/>
+
+      <!-- Roof and windows -->
+      <path d="M85 55 L288 55 L317 111
+      L77 111 Z" fill="url(#glass)"
+      stroke="#777" stroke-width="2"/>
+
+      <!-- Window divider -->
+      <path d="M185 55 L185 110"
+      stroke="#777" stroke-width="4"/>
+
+      <!-- Front windshield -->
+      <path d="M290 57 L315 110 L282 110 L270 57"
+      fill="#171c20" stroke="#777"/>
+
+      <!-- Door lines -->
+      <path d="M185 112 L185 176 M275 112 L275 176"
+      stroke="#666" stroke-width="2"/>
+
+      <!-- Door handles -->
+      <rect x="205" y="126" width="24" height="4"
+      rx="2" fill="#aaa"/>
+      <rect x="294" y="126" width="22" height="4"
+      rx="2" fill="#aaa"/>
+
+      <!-- Front grille -->
+      <rect x="345" y="124" width="26" height="43"
+      rx="3" fill="#090909" stroke="#777"/>
+
+      <path d="M351 130 V160 M358 130 V160
+      M365 130 V160" stroke="#777" stroke-width="2"/>
+
+      <!-- Headlights -->
+      <rect x="369" y="120" width="10" height="24"
+      rx="3" fill="#f3e6c2"/>
+
+      <!-- Rear light -->
+      <rect x="45" y="125" width="9" height="25"
+      rx="2" fill="#9b2222"/>
+
+      <!-- Bumpers -->
+      <path d="M45 177 H375 L369 190 H49 Z"
+      fill="#181819" stroke="#555"/>
+
+      <!-- Wheels -->
+      <g fill="#080808" stroke="#555" stroke-width="5">
+        <circle cx="115" cy="178" r="31"/>
+        <circle cx="310" cy="178" r="31"/>
+      </g>
+
+      <g fill="#777" stroke="#aaa" stroke-width="2">
+        <circle cx="115" cy="178" r="17"/>
+        <circle cx="310" cy="178" r="17"/>
+      </g>
+
+      <g stroke="#333" stroke-width="3">
+        <path d="M115 161 V195 M98 178 H132
+        M310 161 V195 M293 178 H327"/>
+      </g>
+
+      <!-- Ground reflection -->
+      <path d="M65 198 Q210 225 350 198"
+      stroke="#777" opacity=".3" fill="none"/>
+
+    </svg>
+
+    <div class="small">STEALTH BLACK EDITION</div>
+
+  </div>
+
+  <h1>YOUR VERY OWN<br>
+  <span class="gold">G-WAGON 🖤</span></h1>
+
+  <p>Some gifts come wrapped.<br>
+  Yours came with an engine. 😂</p>
+
+  <p>Happy Birthday, Gathoni! ✨</p>
+
+  <div class="signature">With a little birthday magic...</div>
+
+</section>
+
+
+<script>
+
+function showScreen(id) {
+  document.querySelectorAll(".screen").forEach(
+    screen => screen.classList.remove("active")
+  );
+  document.getElementById(id).classList.add("active");
+}
+
+function openGift() {
+  showScreen("two");
+}
+
+function revealCar() {
+  showScreen("three");
+}
+
+</script>
+
+</body>
+</html>
